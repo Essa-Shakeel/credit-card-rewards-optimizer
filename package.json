@@ -1,0 +1,14 @@
+{
+  "name": "credit-card-rewards-optimizer",
+  "version": "1.0.0",
+  "description": "Which card should you use for groceries, gas and dining? Net value after annual fees.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/credit-card-rewards-optimizer/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

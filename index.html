@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Rewards Optimizer · Free Open-Source Calculator</title>
+<meta name="description" content="Which card should you use for groceries, gas and dining? Net value after annual fees.">
+<meta property="og:title" content="Credit Card Rewards Optimizer">
+<meta property="og:description" content="Which card should you use for groceries, gas and dining? Net value after annual fees.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/credit-card-rewards-optimizer/">
+<meta property="og:image" content="https://essa-shakeel.github.io/credit-card-rewards-optimizer/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/credit-card-rewards-optimizer/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#96 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/credit-card-rewards-optimizer">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Credit Card Rewards Optimizer</h1>
+    <p class="lead">Which card should you use for groceries, gas and dining? Net value after annual fees.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your cards</h2>
+      <p class="muted">One row per card. Points per $1 is how many points the card gives on each dollar in that category. A 4% cash-back card gives 4 points per $1 at 1 cent a point. Blank cells count as zero.</p>
+      <div id="cards"></div>
+      <h2>Monthly spend</h2>
+      <p class="muted">What you put on credit in a typical month, in CAD.</p>
+      <div class="row">
+        <label class="field"><span>Groceries</span><input type="number" name="spend_groceries" value="640.35" min="0" step="any"></label>
+        <label class="field"><span>Gas</span><input type="number" name="spend_gas" value="185.20" min="0" step="any"></label>
+        <label class="field"><span>Dining</span><input type="number" name="spend_dining" value="265.80" min="0" step="any"></label>
+        <label class="field"><span>Travel</span><input type="number" name="spend_travel" value="90.00" min="0" step="any"></label>
+        <label class="field"><span>Recurring bills</span><input type="number" name="spend_recurring" value="310.45" min="0" step="any"></label>
+        <label class="field"><span>Everything else</span><input type="number" name="spend_other" value="402.10" min="0" step="any"></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Each card with all your spend on it</h3>
+      <div id="table"></div>
+      <h3>Best card for each category</h3>
+      <div id="routing"></div>
+      <h3>Net value a year, after fees</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Bar chart of net yearly value for each card and for the best two-card pairs"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each card's earn rate on a category is <code>points per $ x cents per point / 100</code>. A travel card giving 3 points per $ on dining at 1.5 cents a point returns 4.5% on dining.</p>
+    <p>Yearly rewards for a card are <code>monthly spend x 12 x earn rate</code>, added up over the six categories. The net value is the rewards minus the annual fee. The table shows each card as if all your spend went on it.</p>
+    <p>A two-card pair sends each category to whichever of the two cards pays more on it, then takes off both fees. A second card is only worth carrying when the rewards it wins are more than its fee.</p>
+    <p>Limits: the model assumes you pay in full every month, so no interest, and that spend is the same every month. It does not count sign-up bonuses, minimum spend rules, caps on bonus categories or foreign exchange fees. Check each card's current fee and earn rates with its issuer. Figures are editable; verify them for the current year.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/credit-card-rewards-optimizer">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

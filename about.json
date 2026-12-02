@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Compares up to any number of cards by category earn rate, points value and annual fee",
+    "Shows which card pays the most on groceries, gas, dining, travel, recurring bills and everything else",
+    "Finds the best two-card pair, with each category routed to the better card",
+    "Nets out both annual fees, so a card that never wins a category is never recommended",
+    "Bar chart of net yearly value for each card and the top pairs"
+  ],
+  "how": "Earn rate per category is `points per $ x cents per point / 100`. Yearly rewards are `monthly spend x 12 x earn rate`, summed over the categories. Net value is the rewards minus the annual fee. A pair takes the larger of the two cards' rewards in each category and subtracts both fees.",
+  "topics": ["credit-cards", "rewards", "personal-finance"]
+}
